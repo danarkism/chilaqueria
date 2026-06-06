@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plan de Lanzamiento: Dark Kitchen</title>
+    <!-- Tailwind CSS para el diseño -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome para los íconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Poppins', 'sans-serif'],
+                    },
+                    colors: {
+                        dark: '#121212',
+                        darker: '#0a0a0a',
+                        brand: '#ff5722',
+                        brandHover: '#e64a19'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #121212;
+            color: #f3f4f6;
+        }
+        /* Estilos personalizados para los checkboxes */
+        .step-checkbox {
+            appearance: none;
+            background-color: #374151;
+            margin: 0;
+            font: inherit;
+            color: currentColor;
+            width: 1.5em;
+            height: 1.5em;
+            border-radius: 0.25em;
+            display: grid;
+            place-content: center;
+            cursor: pointer;
+            transition: all 0.2s ease-in-out;
+        }
+
+        .step-checkbox::before {
+            content: "";
+            width: 0.8em;
+            height: 0.8em;
+            transform: scale(0);
+            transition: 120ms transform ease-in-out;
+            box-shadow: inset 1em 1em white;
+            background-color: white;
+            transform-origin: center;
+            clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0%, 43% 62%);
+        }
+
+        .step-checkbox:checked {
+            background-color: #ff5722;
+        }
+
+        .step-checkbox:checked::before {
+            transform: scale(1);
+        }
+
+        .completed-text {
+            text-decoration: line-through;
+            color: #9ca3af;
+        }
+    </style>
+</head>
+<body class="antialiased min-h-screen font-sans">
+
+    <!-- Barra de Progreso Fija -->
+    <div class="fixed top-0 left-0 w-full bg-darker border-b border-gray-800 z-50">
+        <div class="max-w-4xl mx-auto px-4 py-3 flex items-center justify-between">
+            <div class="text-sm font-semibold text-gray-400">Progreso del Proyecto</div>
+            <div class="text-brand font-bold" id="progress-text">0%</div>
+        </div>
+        <div class="w-full bg-gray-800 h-2">
+            <div class="bg-brand h-2 transition-all duration-500 ease-out" id="progress-bar" style="width: 0%"></div>
+        </div>
+    </div>
+
+    <!-- Encabezado Hero -->
+    <header class="pt-24 pb-12 px-4 text-center">
+        <div class="max-w-3xl mx-auto">
+            <div class="inline-block bg-gray-800 text-brand px-4 py-1 rounded-full text-sm font-bold tracking-wide mb-4 uppercase">
+                <i class="fa-solid fa-pepper-hot mr-2"></i> Operación: 2 Personas
+            </div>
+            <h1 class="text-4xl md:text-5xl font-extrabold mb-4 leading-tight">
+                Lanza tu <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand to-yellow-500">Dark Kitchen de Chilaquiles</span>
+            </h1>
+            <p class="text-gray-400 text-lg md:text-xl">
+                El modelo perfecto: alto margen y preparación rápida. Marquen cada objetivo completado para ver su "Chilaquilería" cobrar vida.
+            </p>
+        </div>
+    </header>
+
+    <!-- Contenedor Principal de Pasos -->
+    <main class="max-w-4xl mx-auto px-4 pb-24">
+        
+        <!-- Fase 1 -->
+        <section class="mb-12">
+            <h2 class="text-2xl font-bold border-b border-gray-700 pb-2 mb-6 flex items-center text-white">
+                <span class="bg-gray-800 text-brand w-10 h-10 rounded-lg flex items-center justify-center mr-3 text-xl">1</span>
+                Conceptualización y Mercado
+            </h2>
+            <div class="space-y-4">
+                
+                <label class="flex items-start bg-gray-800/50 p-5 rounded-xl border border-gray-700 hover:border-gray-500 transition-colors cursor-pointer group">
+                    <input type="checkbox" class="step-checkbox mt-1 mr-4" onchange="updateProgress()">
+                    <div>
+                        <h3 class="text-lg font-semibold text-white group-hover:text-brand transition-colors">Definir el Estilo de Chilaquiles</h3>
+                        <p class="text-gray-400 mt-1 text-sm">¿Serán tradicionales, gourmet, o regionales? Decidan si sus totopos serán delgados, gruesos o fritos en manteca. El totopo es la base de todo su negocio.</p>
+                    </div>
+                </label>
+
+                <label class="flex items-start bg-gray-800/50 p-5 rounded-xl border border-gray-700 hover:border-gray-500 transition-colors cursor-pointer group">
+                    <input type="checkbox" class="step-checkbox mt-1 mr-4" onchange="updateProgress()">
+                    <div>
+                        <h3 class="text-lg font-semibold text-white group-hover:text-brand transition-colors">Análisis de Competencia (El "Reto Aguado")</h3>
+                        <p class="text-gray-400 mt-1 text-sm">Pidan chilaquiles de la competencia en su zona. Observen cómo los empacan y, sobre todo, si llegan crujientes o hechos puré. Lean las reseñas negativas de otros para no repetir sus errores.</p>
+                    </div>
+                </label>
+
+                <label class="flex items-start bg-gray-800/50 p-5 rounded-xl border border-gray-700 hover:border-gray-500 transition-colors cursor-pointer group">
+                    <input type="checkbox" class="step-checkbox mt-1 mr-4" onchange="updateProgress()">
+                    <div>
+                        <h3 class="text-lg font-semibold text-white group-hover:text-brand transition-colors">Diseñar el Menú "Arma tu Plato"</h3>
+                        <p class="text-gray-400 mt-1 text-sm">Para 2 personas, manténgalo simple: 3 Salsas (Verde, Roja, Suiza/Habanero) y 3-4 Proteínas (Huevo, Pollo deshebrado, Arrachera). Agreguen extras que sumen ticket (aguacate, extra queso).</p>
+                    </div>
+                </label>
+
+                <label class="flex items-start bg-gray-800/50 p-5 rounded-xl border border-gray-700 hover:border-gray-500 transition-colors cursor-pointer group">
+                    <input type="checkbox" class="step-checkbox mt-1 mr-4" onchange="updateProgress()">
+                    <div>
+                        <h3 class="text-lg font-semibold text-white group-hover:text-brand transition-colors">Nombre e Identidad (Branding)</h3>
+                        <p class="text-gray-400 mt-1 text-sm">Elijan un nombre que evoque las mañanas, lo picante o "curar la cruda" (resaca). Creen un logo sencillo en Canva con colores apetitosos (naranja, rojo, amarillo).</p>
+                    </div>
+                </label>
+
+            </div>
+        </section>
+
+        <!-- Fase 2 -->
+        <section class="mb-12">
+            <h2 class="text-2xl font-bold border-b border-gray-700 pb-2 mb-6 flex items-center text-white">
+                <span class="bg-gray-800 text-brand w-10 h-10 rounded-lg flex items-center justify-center mr-3 text-xl">2</span>
+                Trámites y Proveedores Clave
+            </h2>
+            <div class="space-y-4">
+                
+                <label class="flex items-start bg-gray-800/50 p-5 rounded-xl border border-gray-700 hover:border-gray-500 transition-colors cursor-pointer group">
+                    <input type="checkbox" class="step-checkbox mt-1 mr-4" onchange="updateProgress()">
+                    <div>
+                        <h3 class="text-lg font-semibold text-white group-hover:text-brand transition-colors">Permisos y Sanidad</h3>
+                        <p class="text-gray-400 mt-1 text-sm">Investiguen los permisos básicos locales. Las salsas se echan a perder rápido con el calor; establezcan un protocolo estricto de refrigeración.</p>
+                    </div>
+                </label>
+
+                <label class="flex items-start bg-gray-800/50 p-5 rounded-xl border border-gray-700 hover:border-gray-500 transition-colors cursor-pointer group">
+                    <input type="checkbox" class="step-checkbox mt-1 mr-4" onchange="updateProgress()">
+                    <div>
+                        <h3 class="text-lg font-semibold text-white group-hover:text-brand transition-colors">Alianza con Tortillerías y Verdulerías</h3>
+                        <p class="text-gray-400 mt-1 text-sm">No compren totopos de supermercado. Busquen una tortillería local que les venda totopo grueso a granel o masa para freírlos ustedes. Busquen proveedor mayorista para costales de tomate y chile.</p>
+                    </div>
+                </label>
+
+                <label class="flex items-start bg-gray-800/50 p-5 rounded-xl border-l-4 border-l-brand hover:border-gray-500 transition-colors cursor-pointer group">
+                    <input type="checkbox" class="step-checkbox mt-1 mr-4" onchange="updateProgress()">
+                    <div>
+                        <h3 class="text-lg font-semibold text-white group-hover:text-brand transition-colors">Empaques Anti-Humedad (¡Vital!)</h3>
+                        <p class="text-gray-400 mt-1 text-sm"><strong>El mayor secreto de los chilaquiles a domicilio:</strong> Compren empaques con divisiones o envases separados (uno para totopos, otro tipo deli para la salsa hirviendo). Si el cliente lo pide crujiente, él mismo baña sus totopos en casa.</p>
+                    </div>
+                </label>
+
+            </div>
+        </section>
+
+        <!-- Fase 3 -->
+        <section class="mb-12">
+            <h2 class="text-2xl font-bold border-b border-gray-700 pb-2 mb-6 flex items-center text-white">
+                <span class="bg-gray-800 text-brand w-10 h-10 rounded-lg flex items-center justify-center mr-3 text-xl">3</span>
+                Finanzas y Porciones
+            </h2>
+            <div class="space-y-4">
+                
+                <label class="flex items-start bg-gray-800/50 p-5 rounded-xl border border-gray-700 hover:border-gray-500 transition-colors cursor-pointer group">
+                    <input type="checkbox" class="step-checkbox mt-1 mr-4" onchange="updateProgress()">
+                    <div>
+                        <h3 class="text-lg font-semibold text-white group-hover:text-brand transition-colors">Estandarización por Gramos y Mililitros</h3>
+                        <p class="text-gray-400 mt-1 text-sm">Establezcan la medida exacta: Ej. 150g de totopos, 200ml de salsa, 100g de proteína, 30g de queso. Esto evitará que regalen comida y asegurará que el plato siempre se vea igual de abundante.</p>
+                    </div>
+                </label>
+
+                <label class="flex items-start bg-gray-800/50 p-5 rounded-xl border border-gray-700 hover:border-gray-500 transition-colors cursor-pointer group">
+                    <input type="checkbox" class="step-checkbox mt-1 mr-4" onchange="updateProgress()">
+                    <div>
+                        <h3 class="text-lg font-semibold text-white group-hover:text-brand transition-colors">Fijación de Precios de Venta</h3>
+                        <p class="text-gray-400 mt-1 text-sm">El totopo y la salsa son muy baratos, su mayor costo será la proteína y el empaque. Multipliquen su costo total por 3 o 3.5 para tener el precio de menú final.</p>
+                    </div>
+                </label>
+
+                <label class="flex items-start bg-gray-800/50 p-5 rounded-xl border border-gray-700 hover:border-gray-500 transition-colors cursor-pointer group">
+                    <input type="checkbox" class="step-checkbox mt-1 mr-4" onchange="updateProgress()">
+                    <div>
+                        <h3 class="text-lg font-semibold text-white group-hover:text-brand transition-colors">Registro de Control (POS / Excel)</h3>
+                        <p class="text-gray-400 mt-1 text-sm">Lleven un registro diario. En los chilaquiles es fácil perder el control de cuánta salsa o pollo deshebrado se merma al final del día. Anoten todo.</p>
+                    </div>
+                </label>
+
+            </div>
+        </section>
+
+        <!-- Fase 4 -->
+        <section class="mb-12">
+            <h2 class="text-2xl font-bold border-b border-gray-700 pb-2 mb-6 flex items-center text-white">
+                <span class="bg-gray-800 text-brand w-10 h-10 rounded-lg flex items-center justify-center mr-3 text-xl">4</span>
+                La Cocina de Producción Rápida
+            </h2>
+            <div class="space-y-4">
+                
+                <label class="flex items-start bg-gray-800/50 p-5 rounded-xl border border-gray-700 hover:border-gray-500 transition-colors cursor-pointer group">
+                    <input type="checkbox" class="step-checkbox mt-1 mr-4" onchange="updateProgress()">
+                    <div>
+                        <h3 class="text-lg font-semibold text-white group-hover:text-brand transition-colors">Equipamiento Específico</h3>
+                        <p class="text-gray-400 mt-1 text-sm">Necesitan: <strong>Baño María (ollas de cocción lenta)</strong> para mantener las salsas calientes siempre listas, una buena licuadora industrial, sartenes/comales para proteínas y una báscula gramera.</p>
+                    </div>
+                </label>
+
+                <label class="flex items-start bg-gray-800/50 p-5 rounded-xl border border-gray-700 hover:border-gray-500 transition-colors cursor-pointer group">
+                    <input type="checkbox" class="step-checkbox mt-1 mr-4" onchange="updateProgress()">
+                    <div>
+                        <h3 class="text-lg font-semibold text-white group-hover:text-brand transition-colors">Línea de Ensamblaje Tipo "Subway"</h3>
+                        <p class="text-gray-400 mt-1 text-sm">Acomoden sus ingredientes en línea: Caja abierta -> Báscula -> Totopos -> Cucharón de Salsa -> Proteína -> Aderezos (crema, queso, cebolla) -> Tapar y Sellar.</p>
+                    </div>
+                </label>
+
+                <label class="flex items-start bg-gray-800/50 p-5 rounded-xl border border-gray-700 hover:border-gray-500 transition-colors cursor-pointer group">
+                    <input type="checkbox" class="step-checkbox mt-1 mr-4" onchange="updateProgress()">
+                    <div>
+                        <h3 class="text-lg font-semibold text-white group-hover:text-brand transition-colors">División Exacta: Cocinero vs. Ensamblador</h3>
+                        <p class="text-gray-400 mt-1 text-sm"><strong>Persona 1 (Caliente):</strong> Fríe huevos al momento, asa carne, asegura que la salsa esté hirviendo.<br><strong>Persona 2 (Frío/Ensamblaje):</strong> Recibe pedido, pesa totopos, baña en salsa, decora, empaca y entrega al repartidor.</p>
+                    </div>
+                </label>
+
+                <label class="flex items-start bg-gray-800/50 p-5 rounded-xl border border-gray-700 hover:border-gray-500 transition-colors cursor-pointer group">
+                    <input type="checkbox" class="step-checkbox mt-1 mr-4" onchange="updateProgress()">
+                    <div>
+                        <h3 class="text-lg font-semibold text-white group-hover:text-brand transition-colors">Simulacro: El Reto de los 8 Minutos</h3>
+                        <p class="text-gray-400 mt-1 text-sm">Los chilaquiles son comida rápida. Si las salsas están listas, hacer un pedido debe tomarles menos de 8 minutos. Finjan 3 pedidos simultáneos y cronométrense.</p>
+                    </div>
+                </label>
+
+            </div>
+        </section>
+
+        <!-- Fase 5 -->
+        <section class="mb-12">
+            <h2 class="text-2xl font-bold border-b border-gray-700 pb-2 mb-6 flex items-center text-white">
+                <span class="bg-gray-800 text-brand w-10 h-10 rounded-lg flex items-center justify-center mr-3 text-xl">5</span>
+                Marketing "Cura-Crudas" y Ventas
+            </h2>
+            <div class="space-y-4">
+                
+                <label class="flex items-start bg-gray-800/50 p-5 rounded-xl border border-gray-700 hover:border-gray-500 transition-colors cursor-pointer group">
+                    <input type="checkbox" class="step-checkbox mt-1 mr-4" onchange="updateProgress()">
+                    <div>
+                        <h3 class="text-lg font-semibold text-white group-hover:text-brand transition-colors">Food Styling (Fotos del Queso y la Yema)</h3>
+                        <p class="text-gray-400 mt-1 text-sm">Sus fotos deben dar hambre inmediata. Resalten una yema de huevo tierna escurriendo, el contraste vibrante del rojo/verde con la crema, y el queso gratinado. Usen luz natural.</p>
+                    </div>
+                </label>
+
+                <label class="flex items-start bg-gray-800/50 p-5 rounded-xl border border-gray-700 hover:border-gray-500 transition-colors cursor-pointer group">
+                    <input type="checkbox" class="step-checkbox mt-1 mr-4" onchange="updateProgress()">
+                    <div>
+                        <h3 class="text-lg font-semibold text-white group-hover:text-brand transition-colors">Combos Estratégicos</h3>
+                        <p class="text-gray-400 mt-1 text-sm">Creen combos: "Pa' la Cruda" (Chilaquiles muy picantes + Refresco frío) o "Combo Godín" (Chilaquiles + Café de olla). Esto sube automáticamente la ganancia por pedido.</p>
+                    </div>
+                </label>
+
+                <label class="flex items-start bg-gray-800/50 p-5 rounded-xl border border-gray-700 hover:border-gray-500 transition-colors cursor-pointer group">
+                    <input type="checkbox" class="step-checkbox mt-1 mr-4" onchange="updateProgress()">
+                    <div>
+                        <h3 class="text-lg font-semibold text-white group-hover:text-brand transition-colors">El Toque Secreto en la Bolsa</h3>
+                        <p class="text-gray-400 mt-1 text-sm">Escriban un mensaje a mano en la caja: <em>"¡Que tengas un gran día! - Los Chefs"</em>. Agreguen un chicle de regalo (ideal para después del picante/cebolla). Esos detalles traen reseñas de 5 estrellas.</p>
+                    </div>
+                </label>
+
+            </div>
+        </section>
+
+        <!-- Fase 6 -->
+        <section class="mb-12">
+            <h2 class="text-2xl font-bold border-b border-gray-700 pb-2 mb-6 flex items-center text-white">
+                <span class="bg-gray-800 text-brand w-10 h-10 rounded-lg flex items-center justify-center mr-3 text-xl">6</span>
+                Lanzamiento y Optimización
+            </h2>
+            <div class="space-y-4">
+                
+                <label class="flex items-start bg-gray-800/50 p-5 rounded-xl border border-gray-700 hover:border-gray-500 transition-colors cursor-pointer group">
+                    <input type="checkbox" class="step-checkbox mt-1 mr-4" onchange="updateProgress()">
+                    <div>
+                        <h3 class="text-lg font-semibold text-white group-hover:text-brand transition-colors">Prueba de Envío (Soft Launch)</h3>
+                        <p class="text-gray-400 mt-1 text-sm">Preparen un pedido, empáquenlo y den una vuelta en coche de 15 minutos. Regresen y cómanlo. ¿Los totopos siguen crujientes? ¿Se derramó la salsa? Ajusten el empaque antes de abrir.</p>
+                    </div>
+                </label>
+
+                <label class="flex items-start bg-gray-800/50 p-5 rounded-xl border-brand border-2 shadow-[0_0_15px_rgba(255,87,34,0.3)] transition-colors cursor-pointer group relative overflow-hidden">
+                    <div class="absolute right-0 top-0 text-brand opacity-20 transform translate-x-4 -translate-y-4">
+                        <i class="fa-solid fa-rocket text-8xl"></i>
+                    </div>
+                    <input type="checkbox" class="step-checkbox mt-1 mr-4 z-10" onchange="updateProgress()">
+                    <div class="z-10">
+                        <h3 class="text-xl font-bold text-white group-hover:text-brand transition-colors">¡Prendan las Apps los Fines de Semana!</h3>
+                        <p class="text-gray-300 mt-1 text-sm">El pico de ventas de chilaquiles es el sábado y domingo por la mañana (9 AM a 1 PM). Estén preparados con litros de salsa caliente y cajas listas. ¡Abran oficialmente!</p>
+                    </div>
+                </label>
+
+                <label class="flex items-start bg-gray-800/50 p-5 rounded-xl border border-gray-700 hover:border-gray-500 transition-colors cursor-pointer group">
+                    <input type="checkbox" class="step-checkbox mt-1 mr-4" onchange="updateProgress()">
+                    <div>
+                        <h3 class="text-lg font-semibold text-white group-hover:text-brand transition-colors">Análisis de la Primera Semana</h3>
+                        <p class="text-gray-400 mt-1 text-sm">Cuenten qué salsa se acabó primero y qué proteína no se vendió. Ajusten la producción para la siguiente semana para minimizar el desperdicio y maximizar la ganancia.</p>
+                    </div>
+                </label>
+
+            </div>
+        </section>
+
+        <!-- Mensaje de Éxito Oculto (Se muestra al completar el 100%) -->
+        <div id="success-message" class="hidden text-center py-8 bg-green-900/30 border border-green-500/50 rounded-2xl mb-8">
+            <i class="fa-solid fa-champagne-glasses text-5xl text-green-400 mb-4"></i>
+            <h2 class="text-3xl font-bold text-white mb-2">¡Salsas listas, negocio andando!</h2>
+            <p class="text-green-300">Han completado todos los pasos de su Chilaquilería. ¡A dominar los desayunos de su ciudad!</p>
+        </div>
+
+    </main>
+
+    <footer class="bg-darker py-6 text-center text-gray-500 border-t border-gray-800">
+        <p>Herramienta interactiva de planificación para emprendedores gastronómicos.</p>
+    </footer>
+
+    <!-- Lógica de Progreso -->
+    <script>
+        function updateProgress() {
+            const checkboxes = document.querySelectorAll('.step-checkbox');
+            const total = checkboxes.length;
+            let checkedCount = 0;
+
+            checkboxes.forEach(box => {
+                const textContainer = box.nextElementSibling;
+                if (box.checked) {
+                    checkedCount++;
+                    textContainer.classList.add('completed-text');
+                } else {
+                    textContainer.classList.remove('completed-text');
+                }
+            });
+
+            const percentage = Math.round((checkedCount / total) * 100);
+            
+            // Actualizar UI
+            document.getElementById('progress-bar').style.width = percentage + '%';
+            document.getElementById('progress-text').innerText = percentage + '%';
+
+            // Mostrar mensaje de éxito si llega al 100%
+            const successMsg = document.getElementById('success-message');
+            if(percentage === 100) {
+                successMsg.classList.remove('hidden');
+                // Pequeña animación para resaltar el logro
+                successMsg.animate([
+                    { transform: 'scale(0.9)', opacity: 0 },
+                    { transform: 'scale(1)', opacity: 1 }
+                ], { duration: 500, easing: 'ease-out' });
+            } else {
+                successMsg.classList.add('hidden');
+            }
+        }
+        
+        // Inicializar barra en 0
+        updateProgress();
+    </script>
+</body>
+</html>
